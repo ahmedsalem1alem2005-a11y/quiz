@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillQuest turns learning into interactive challenges.">
+  <meta id="theme-color" name="theme-color" content="#0b0b18">
+  <title>SkillQuest — Learn. Challenge. Level Up.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">✦</span><span>Skill<span>Quest</span></span></a>
+      <div class="profile-mini">
+        <div class="avatar">SL</div>
+        <div><strong id="sideName">SkillQuest Learner</strong><small>Level <span id="sideLevel">1</span> learner</small></div>
+      </div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <p class="nav-label">MENU</p>
+        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="courses"><span>▦</span> Learning fields</button>
+        <button class="nav-link" data-page="challenge"><span>⚡</span> Challenges</button>
+        <button class="nav-link" data-page="leaderboard"><span>♛</span> Leaderboard</button>
+        <button class="nav-link" data-page="achievements"><span>✧</span> Achievements</button>
+        <button class="nav-link" data-page="analytics"><span>▥</span> My analytics</button>
+        <button class="nav-link" data-page="profile"><span>◉</span> My profile</button>
+        <button class="nav-link" data-page="create"><span>＋</span> Create a quiz</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✧</div><strong>Keep growing!</strong><p>Small steps every day lead to big achievements.</p></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Color settings</button>
+        <button class="nav-link" id="themeToggle" type="button" aria-pressed="false"><span>◐</span> Toggle theme</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Overview</strong></div>
+        <div class="top-actions"><span class="streak">🔥 <b id="streakCount">0</b> day streak</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">SL</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR NEXT CHAPTER STARTS NOW</p><h1>Learn. Challenge.<br><span>Level up.</span></h1><p class="muted welcome-copy">Turn your curiosity into progress. Choose a field, take on a challenge, and watch your skills grow.</p><button class="primary-btn" data-go="courses">Start learning <span>→</span></button></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="trophy">🏆</div><div class="cap">🎓</div><div class="book">📚</div><div class="hero-glow"></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">✦</div><div><small>Total XP</small><strong id="totalXp">0</strong><em>Keep earning points</em></div></article>
+          <article class="stat-card"><div class="stat-icon blue">♛</div><div><small>Current level</small><strong id="currentLevel">1</strong><em id="levelProgressText">100 XP to next level</em></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><small>Challenges done</small><strong id="doneCount">0</strong><em>Your learning journey</em></div></article>
+          <article class="stat-card"><div class="stat-icon orange">🔥</div><div><small>Day streak</small><strong id="homeStreak">0</strong><em>Build a daily habit</em></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Explore learning fields</h2></div><button class="text-btn" data-go="courses">View all fields →</button></div>
+        <div class="field-grid" id="homeFields"></div>
+        <div class="daily-quest panel"><div class="daily-quest-icon">⚡</div><div class="daily-quest-copy"><strong>Today’s mission: complete one challenge</strong><p class="muted">Practice a little, earn XP, and keep your learning streak moving.</p></div><span class="daily-quest-reward">✦ +10 XP</span><button class="primary-btn" data-go="courses">Take the quest →</button></div>
+        <div class="bottom-grid">
+          <article class="panel progress-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h3>Level progress</h3></div><span class="level-badge" id="levelBadge">LEVEL 1</span></div><div class="progress-line"><span id="xpBar"></span></div><div class="progress-meta"><span id="xpCurrent">0 XP</span><span id="xpNext">100 XP</span></div><p class="muted small-copy">Complete challenges to earn XP and unlock your next level.</p></article>
+          <article class="panel tip-panel"><div class="tip-symbol">✧</div><div><p class="eyebrow">DAILY BOOST</p><h3>Progress over perfection.</h3><p class="muted">A little practice today can make tomorrow easier. Take one challenge and keep your streak alive.</p></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-courses">
+        <div class="difficulty-picker mb-4"><label for="fieldLevel">Choose difficulty</label><select id="fieldLevel" class="form-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+        <div class="page-intro"><p class="eyebrow">FIND YOUR NEXT CHALLENGE</p><h1>Choose a learning <span>field.</span></h1><p class="muted">Pick a subject that interests you. Every field has challenges for different skill levels.</p></div>
+        <div class="filter-row"><div class="search-box">⌕ <input id="fieldSearch" placeholder="Search learning fields..." aria-label="Search fields"></div><span class="muted" id="fieldCount">6 fields available</span></div>
+        <div class="field-grid large" id="allFields"></div>
+      </section>
+
+      <section class="page" id="page-challenge">
+        <div class="challenge-layout">
+          <div class="challenge-main panel">
+            <div class="challenge-top"><div><span class="tag" id="challengeSubject">MATHEMATICS</span><span class="difficulty" id="challengeDifficulty">BEGINNER</span></div><div class="timer" id="timer">02:00</div></div>
+            <div class="challenge-progress"><div><span id="questionCounter">QUESTION 1 OF 5</span><span id="progressPercent">20%</span></div><div class="progress-line"><span id="questionBar" style="width:20%"></span></div></div>
+            <div class="question-area"><p class="eyebrow">YOUR CHALLENGE</p><h2 id="questionText">Loading your challenge...</h2><div class="answer-list d-grid gap-2" id="answerList"></div></div>
+            <div class="challenge-footer"><button class="secondary-btn" id="quitChallenge">Exit challenge</button><button class="primary-btn" id="nextQuestion" disabled>Check answer <span>→</span></button></div>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </div>
+          <aside class="panel challenge-side"><div class="side-level"><div class="ring"><span id="challengeLevel">1</span><small>LEVEL</small></div></div><h3 id="challengeXp">0 XP</h3><p class="muted">Your total experience</p><div class="side-divider"></div><div class="mini-stat"><span>Correct answers</span><strong id="correctLive">0</strong></div><div class="mini-stat"><span>XP available</span><strong id="availableXp">+50</strong></div><div class="side-note">💡 <span>Read each question carefully. You can do it!</span></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-results">
+        <div class="page-intro centered"><div class="result-trophy">🏆</div><p class="eyebrow">CHALLENGE COMPLETED</p><h1 id="resultTitle">Great work!</h1><p class="muted">Every challenge is another step forward. Here is how you did.</p></div>
+        <div class="results-grid"><article class="panel score-panel"><div class="score-ring" id="scoreRing"><div><strong id="scorePercent">0%</strong><small>YOUR SCORE</small></div></div><h2 id="scoreSummary">0 out of 5 correct</h2><p class="muted">Keep practicing to improve your score.</p><div class="earned-xp">✦ <strong id="earnedXp">+0 XP</strong> earned</div></article><article class="panel analysis-panel"><div class="panel-heading"><div><p class="eyebrow">LEARN FROM EVERY ANSWER</p><h3>Answer analysis</h3></div></div><div id="answerAnalysis"></div></article></div>
+        <div class="center-actions d-flex flex-wrap gap-2"><button class="secondary-btn" data-go="courses">Choose another field</button><button class="primary-btn" id="retryChallenge">Try again →</button></div>
+      </section>
+
+      <section class="page" id="page-leaderboard">
+        <div class="page-intro"><p class="eyebrow">A LITTLE FRIENDLY COMPETITION</p><h1>Climb the <span>leaderboard.</span></h1><p class="muted">See how your learning points compare with other demo learners on this device.</p></div>
+        <div class="panel leaderboard-panel"><div class="leaderboard-tabs"><button class="tab active">All time</button><span class="muted">Top learners</span></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>LEARNER</th><th>LEVEL</th><th>XP POINTS</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div><p class="muted table-note">Demo leaderboard: scores are stored locally in this browser.</p></div>
+      </section>
+
+      <section class="page" id="page-create">
+        <div class="page-intro"><p class="eyebrow">MAKE LEARNING YOURS</p><h1>Create a custom <span>quiz.</span></h1><p class="muted">Choose a subject and difficulty, then generate a practice round.</p></div>
+        <div class="create-layout"><form class="panel create-form" id="quizForm"><label>Learning field<select id="createSubject"><option>Mathematics</option><option>English</option><option>Physics</option><option>Programming</option><option>General Knowledge</option><option>Science</option></select></label><div class="form-two"><label>Difficulty<select id="createLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Number of questions<select id="createCount"><option value="5">5 questions</option><option value="3">3 questions</option></select></label></div><label>Quiz title<input id="quizTitle" maxlength="40" placeholder="e.g. My revision challenge"></label><div class="form-info">✦ Your quiz will use the available sample question bank. You can replay it and earn XP.</div><button class="primary-btn" type="submit">Create my quiz <span>→</span></button></form><div class="create-art"><div class="quiz-illustration">📝</div><h3>Your challenge, your rules.</h3><p class="muted">Practice at your own pace, explore new topics, and build confidence one question at a time.</p></div></div>
+      </section>
+      
+      <section class="page" id="page-achievements"><div class="page-intro"><p class="eyebrow">YOUR MILESTONES</p><h1>Earn your <span>badges.</span></h1><p class="muted">Every achievement celebrates a step in your learning journey.</p></div><div class="achievement-grid" id="achievementGrid"></div></section>
+      <section class="page" id="page-analytics"><div class="page-intro"><p class="eyebrow">MEASURE YOUR GROWTH</p><h1>Your learning <span>analytics.</span></h1><p class="muted">Understand your progress and discover where to focus next.</p></div><div class="analytics-stats"><article class="stat-card"><div class="stat-icon purple">◎</div><div><small>Average accuracy</small><strong id="analyticsAccuracy">—</strong><em>Across completed challenges</em></div></article><article class="stat-card"><div class="stat-icon blue">◷</div><div><small>Challenges completed</small><strong id="analyticsDone">0</strong><em>Practice makes progress</em></div></article><article class="stat-card"><div class="stat-icon green">✦</div><div><small>Total XP earned</small><strong id="analyticsXp">0</strong><em>Your experience points</em></div></article></div><div class="analytics-grid"><article class="panel"><p class="eyebrow">PERFORMANCE</p><h3>Recent challenge scores</h3><div class="chart-bars" id="scoreChart"><p class="muted">Complete a challenge to see your chart.</p></div></article><article class="panel"><p class="eyebrow">SMART INSIGHT</p><h3 id="smartInsight">Your learning journey starts here.</h3><p class="muted" id="smartInsightText">Complete a few challenges and SkillQuest will summarize your progress.</p></article></div></section>
+      <section class="page" id="page-profile"><div class="page-intro"><p class="eyebrow">YOUR LEARNING IDENTITY</p><h1>Student <span>profile.</span></h1><p class="muted">Make your learning space yours.</p></div><div class="profile-layout"><article class="panel profile-card"><div class="profile-avatar-large" id="profileAvatar">SL</div><h2 id="profileDisplayName">SkillQuest Learner</h2><p class="muted">SkillQuest learner</p><span class="level-badge" id="profileLevel">LEVEL 1</span><div class="profile-divider"></div><div class="mini-stat"><span>Total XP</span><strong id="profileXp">0</strong></div><div class="mini-stat"><span>Challenges completed</span><strong id="profileDone">0</strong></div></article><form class="panel profile-form" id="profileForm"><p class="eyebrow">EDIT PROFILE</p><h3>Personalize your account</h3><label>Display name<input id="displayNameInput" maxlength="24" value="SkillQuest Learner" required></label><label>Learning goal<select id="learningGoal"><option>Build a daily learning habit</option><option>Improve my exam results</option><option>Explore new subjects</option><option>Master programming</option></select></label><button class="primary-btn" type="submit">Save profile →</button></form></div></section>
+      <section class="page" id="page-settings">
+        <div class="page-intro"><p class="eyebrow">MAKE SKILLQUEST YOURS</p><h1>Customize your <span>colors.</span></h1><p class="muted">Choose any colors, preview them live, and save your personal theme on this browser.</p></div>
+        <div class="theme-layout"><form class="panel theme-form" id="themeForm">
+          <h3>Learning difficulty</h3><label for="settingsLevel">Default difficulty</label><select id="settingsLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><h3>Color palette</h3><p class="muted">Use the color picker or enter any six-digit HEX color.</p>
+          <div class="palette-presets" aria-label="Color presets">
+            <button type="button" class="secondary-btn" data-preset="purple">Purple</button><button type="button" class="secondary-btn" data-preset="ocean">Ocean</button><button type="button" class="secondary-btn" data-preset="forest">Forest</button><button type="button" class="secondary-btn" data-preset="sunset">Sunset</button><button type="button" class="secondary-btn" data-preset="light">Light</button>
+          </div>
+          <div class="theme-fields">
+            <label for="accentHex"><span>Accent color <small>Buttons and highlights</small></span><input type="color" id="accentColor" value="#9654ff" aria-label="Accent color picker"><input id="accentHex" value="#9654ff" pattern="#[0-9a-fA-F]{6}" aria-label="Accent HEX color" spellcheck="false"></label>
+            <label for="backgroundHex"><span>Background <small>Main page background</small></span><input type="color" id="backgroundColor" value="#0b0b18" aria-label="Background color picker"><input id="backgroundHex" value="#0b0b18" pattern="#[0-9a-fA-F]{6}" aria-label="Background HEX color" spellcheck="false"></label>
+            <label for="sidebarHex"><span>Sidebar <small>Navigation background</small></span><input type="color" id="sidebarColor" value="#101020" aria-label="Sidebar color picker"><input id="sidebarHex" value="#101020" pattern="#[0-9a-fA-F]{6}" aria-label="Sidebar HEX color" spellcheck="false"></label>
+            <label for="textHex"><span>Text color <small>Main text and labels</small></span><input type="color" id="textColor" value="#f7f6ff" aria-label="Text color picker"><input id="textHex" value="#f7f6ff" pattern="#[0-9a-fA-F]{6}" aria-label="Text HEX color" spellcheck="false"></label>
+          </div>
+          <p class="theme-contrast muted" id="themeContrast" aria-live="polite"></p><p class="muted" id="themeStatus" role="status">Changes are previewed live. Save to keep them.</p>
+          <div class="theme-actions"><button type="submit" class="primary-btn">Save colors</button><button type="button" class="secondary-btn" id="resetColors">Reset to default</button></div>
+        </form><aside class="panel theme-preview"><p class="eyebrow">LIVE PREVIEW</p><h3>Your learning space</h3><p class="muted">This preview and the rest of the website update as you edit.</p><div class="preview-window"><div class="preview-sidebar"><b>✦ SkillQuest</b><span>⌂ Overview</span><span>▦ Learning fields</span></div><div class="preview-main"><div class="preview-card"><small>YOUR PROGRESS</small><strong>Level up!</strong><div class="progress-line"><span></span></div><button class="primary-btn" type="button" data-go="courses">Start learning</button></div></div></div></aside></div>
+      </section>
+<footer class="footer">© 2026 SkillQuest <span>Learn something. Achieve something.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="quiz-bank.js"></script>
+  <script src="app.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
