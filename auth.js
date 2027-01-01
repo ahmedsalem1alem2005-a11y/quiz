@@ -9,7 +9,7 @@
   const enterApp=()=>{document.body.classList.remove('gate-locked');if(gate)gate.hidden=true;modal.hidden=true;modal.setAttribute('aria-hidden','true')};
   const open=(mode)=>{if(mode){$('authMode').value=mode;$('authPassword').setAttribute('autocomplete',mode==='signup'?'new-password':'current-password')}modal.hidden=false;modal.setAttribute('aria-hidden','false');status(ready?'Use your email and password to continue.':'Authentication needs to be connected to Supabase before accounts can be created.','info')};
   const close=()=>{modal.hidden=true;modal.setAttribute('aria-hidden','true')};
-  const setButton=()=>{const b=$('authButton');if(b){b.textContent=user?'Sign out':'Sign in / Sign up';b.hidden=!!gate&&!gate.hidden===false}const n=$('authUser');if(n)n.textContent=user?(user.email||'Account'):''};
+  const setButton=()=>{const b=$('authButton');if(b){b.textContent=user?'Sign out':'Sign in / Sign up';b.hidden=!!gate&&!gate.hidden}const n=$('authUser');if(n)n.textContent=user?(user.email||'Account'):''};
   if(!modal)return;
   showGate();
   $('gateSignIn')?.addEventListener('click',()=>open('signin'));
