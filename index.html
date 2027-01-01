@@ -42,7 +42,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
         <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Overview</strong></div>
-        <div class="top-actions"><span class="streak">🔥 <b id="streakCount">0</b> day streak</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">SL</div></div>
+        <div class="top-actions"><button class="secondary-btn" id="languageToggle" type="button">العربية</button><button class="secondary-btn" id="authButton" type="button">Sign in / Sign up</button><span id="authUser" class="muted"></span><span class="streak">🔥 <b id="streakCount">0</b> day streak</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">SL</div></div>
       </header>
 
       <section class="page active" id="page-home">
@@ -124,9 +124,9 @@
 <footer class="footer">© 2026 SkillQuest <span>Learn something. Achieve something.</span></footer>
     </main>
   </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="quiz-bank.js"></script>
+  <section class="auth-modal" id="authModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button type="button" id="authClose" class="auth-close" aria-label="Close">×</button><h2 id="authTitle">Welcome to SkillQuest</h2><p class="muted">Sign in or create an account to keep your learning progress.</p><form id="authForm"><label for="authMode">Choose an action</label><select id="authMode"><option value="signin">Sign in</option><option value="signup">Sign up</option></select><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required><button class="primary-btn" type="submit">Continue</button></form><p id="authStatus" class="muted" role="status">Authentication setup is required before accounts can be used.</p></div></section>\n  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js"></script>\n  <script src="quiz-bank.js"></script>
   <script src="app.js"></script>
-  <script src="theme.js"></script>
+  <script src="theme.js"></script>\n  <script src="i18n.js"></script>\n  <script src="auth.js"></script>
 </body>
 </html>
