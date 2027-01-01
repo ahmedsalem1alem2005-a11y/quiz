@@ -7,7 +7,11 @@ function translateNode(node,ar){
  const raw=originals.has(node)?originals.get(node):node.nodeValue;
  if(!originals.has(node))originals.set(node,raw);
  const key=raw.trim(); if(!key)return;
- const translated=ar?(translations[key]||key):key;
+ let translated=key;
+ if(ar){
+  const phrases=Object.keys(translations).sort((a,b)=>b.length-a.length);
+  for(const phrase of phrases){if(phrase&&translated.includes(phrase))translated=translated.split(phrase).join(translations[phrase]);}
+ }
  const lead=raw.match(/^\\s*/)?.[0]||'',tail=raw.match(/\\s*$/)?.[0]||'';
  const next=lead+translated+tail;
  if(node.nodeValue!==next)node.nodeValue=next;
@@ -29,11 +33,11 @@ function apply(ar){
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(n=>translateNode(n,ar));
  document.querySelectorAll('input,textarea,button,[title],[aria-label]').forEach(el=>translateElement(el,ar));
- const toggle=document.getElementById('languageToggle');if(toggle)toggle.textContent=ar?'English':'العربية';
+ const toggle=document.getElementById('languageToggle');if(toggle)toggle.textContent=ar?'English':'العربية';const gateToggle=document.getElementById('gateLanguage');if(gateToggle)gateToggle.textContent=ar?'English':'العربية';
  localStorage.setItem(langKey,ar?'ar':'en');
 }
 let current=localStorage.getItem(langKey)==='ar';
-document.getElementById('languageToggle')?.addEventListener('click',()=>{current=!current;apply(current)});
+document.getElementById('languageToggle')?.addEventListener('click',()=>{current=!current;apply(current)});document.getElementById('gateLanguage')?.addEventListener('click',()=>{current=!current;apply(current)});
 const observer=new MutationObserver(records=>{
  const ar=document.documentElement.lang==='ar';
  for(const record of records)record.addedNodes.forEach(node=>{
