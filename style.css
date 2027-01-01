@@ -52,3 +52,28 @@ body.rtl{direction:rtl}body.rtl .sidebar{inset:0 0 0 auto;border-right:0;border-
 .auth-card{width:min(460px,100%);padding:30px}.auth-card h2{font-size:22px}.auth-card form{gap:12px}.auth-card input,.auth-card select{border-radius:8px;min-height:42px}
 body.rtl .sidebar{border-left:1px solid var(--line)}body.rtl .main-area{margin-left:0;margin-right:248px}body.rtl .nav-link.active:before{left:auto;right:0}body.rtl .header-action{direction:rtl}body.rtl .primary-btn span{margin-right:12px;margin-left:0}
 @media(max-width:720px){.top-actions{gap:6px}.header-action{height:34px;padding:0 9px;font-size:10px}.header-action svg{width:14px;height:14px}.language-action{min-width:68px}.top-actions .avatar{display:none}body.rtl .sidebar{transform:translateX(100%)}body.rtl .sidebar.open{transform:translateX(0)}}
+
+
+/* Refined, consistent controls and iconography */
+.top-actions{gap:10px}
+#languageToggle,#authButton{border-radius:9px!important;min-height:38px;padding:9px 14px;font-weight:650;letter-spacing:.05px}
+#languageToggle{min-width:82px}
+#authButton{min-width:132px;background:var(--purple2);border:1px solid var(--purple);color:#fff}
+#languageToggle:hover,#authButton:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.nav-link .nav-icon{width:20px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.nav-link .nav-icon i{line-height:1}
+.icon-button{display:grid;place-items:center;font-size:16px;border:1px solid var(--line);transition:.2s}
+.icon-button:hover{border-color:var(--purple);color:var(--purple)}
+.auth-close{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--panel2);font-size:21px;line-height:1}
+.auth-card{border-radius:16px}
+body.rtl .sidebar{left:auto;right:0}
+body.rtl .main-area{margin-left:0;margin-right:248px}
+body.rtl .nav-link{direction:rtl}
+body.rtl .top-actions{flex-direction:row}
+body.rtl .auth-close{right:auto;left:14px}
+@media(max-width:720px){
+ #languageToggle,#authButton{min-width:0;padding:8px 10px}
+ body.rtl .main-area{margin-right:0}
+ body.rtl .sidebar{transform:translateX(100%)}
+ body.rtl .sidebar.open{transform:translateX(0)}
+}
