@@ -77,3 +77,26 @@ body.rtl .auth-close{right:auto;left:14px}
  body.rtl .sidebar{transform:translateX(100%)}
  body.rtl .sidebar.open{transform:translateX(0)}
 }
+
+
+/* Welcome / sign-in landing screen */
+.welcome-gate{min-height:100vh;padding:24px clamp(22px,6vw,90px);background:radial-gradient(ellipse at 76% 45%,#8148db25,transparent 42%),var(--bg);display:flex;flex-direction:column}
+.gate-top{display:flex;align-items:center;justify-content:space-between;max-width:1320px;width:100%;margin:0 auto}
+.gate-top .brand{padding:0}
+.gate-content{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:45px 0}
+.gate-copy{max-width:560px}
+.gate-copy h1{font-size:clamp(42px,6vw,70px);line-height:1.08;margin:14px 0 20px}
+.gate-copy>.muted{font-size:15px;max-width:470px}
+.gate-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gate-actions button{min-width:155px;min-height:46px;font-size:13px}
+.gate-guest{border:0;background:transparent;color:var(--muted);font-size:12px;margin-top:17px;padding:7px 0;text-decoration:underline;text-underline-offset:4px}
+.gate-art{height:370px;position:relative;display:grid;place-items:center;color:#fff}
+.gate-orbit{position:absolute;width:min(410px,90%);height:210px;border:1px solid #9c6be977;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 70px #8045d52b}
+.gate-trophy{font-size:clamp(105px,14vw,170px);color:#d8b45c;filter:drop-shadow(0 20px 24px #8d58dd55);z-index:1}
+.gate-cap{position:absolute;top:35px;right:12%;font-size:52px;color:#ad8aff}
+.gate-book{position:absolute;bottom:40px;left:12%;font-size:45px;color:#56b8ee}
+.gate-foot{text-align:center;color:var(--muted);font-size:11px;margin:0}
+body.rtl .gate-content{direction:rtl}
+body.rtl .gate-actions{flex-direction:row}
+body.gate-locked .app-shell{display:none}
+@media(max-width:760px){.gate-content{grid-template-columns:1fr;padding:60px 0 25px}.gate-art{height:220px;grid-row:1}.gate-copy h1{font-size:44px}.gate-copy>.muted{font-size:13px}.gate-art .gate-trophy{font-size:110px}.gate-orbit{height:150px}}
