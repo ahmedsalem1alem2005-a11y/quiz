@@ -32,3 +32,23 @@ body.light{background-color:var(--bg)} .welcome-row{background:radial-gradient(e
 .auth-modal[hidden]{display:none!important}.auth-modal{position:fixed;inset:0;z-index:1000;background:#050510bb;display:grid;place-items:center;padding:20px}.auth-card{position:relative;width:min(440px,100%);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}.auth-card form{display:grid;gap:10px;margin-top:18px}.auth-card label{font-size:12px;font-weight:700}.auth-card input,.auth-card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)}.auth-close{position:absolute;right:14px;top:10px;border:0;background:transparent;color:var(--text);font-size:26px}.auth-card [data-kind="error"]{color:#ef7777}.auth-card [data-kind="success"]{color:#36c994}
 #languageToggle,#authButton{white-space:nowrap;padding:9px 12px;font-size:11px}
 body.rtl{direction:rtl}body.rtl .sidebar{inset:0 0 0 auto;border-right:0;border-left:1px solid var(--line)}body.rtl .main-area{margin-left:0;margin-right:248px}body.rtl .nav-link{text-align:right}body.rtl .topbar,body.rtl .top-actions,body.rtl .breadcrumb{direction:rtl}body.rtl .primary-btn span{margin-left:0;margin-right:14px}body.rtl .theme-fields label{direction:rtl}body.rtl .profile-mini,body.rtl .stat-card,body.rtl .daily-quest{direction:rtl}@media(max-width:720px){body.rtl .main-area{margin-right:0}body.rtl .sidebar{transform:translateX(100%)}body.rtl .sidebar.open{transform:translateX(0)}}
+
+
+/* SkillQuest V3 — crisp professional controls and icons */
+.header-action{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:11px;font-weight:700;letter-spacing:.1px;white-space:nowrap;box-shadow:0 2px 7px #0000000a;transition:background .18s,border-color .18s,transform .18s}
+.header-action:hover{border-color:var(--purple);background:var(--panel2);transform:translateY(-1px)}
+.header-action-primary{background:var(--purple2);border-color:var(--purple2);color:#fff}.header-action-primary:hover{background:var(--purple);color:#fff}
+.header-action svg,.icon-button svg,.nav-icon svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.language-action{min-width:84px;background:transparent;border-color:var(--line);font-weight:700}
+.icon-button{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;width:38px;height:38px}
+.nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:none}.nav-icon svg{width:18px;height:18px}
+.nav-link{border-radius:8px;min-height:42px}.nav-link.active:before{border-radius:0}
+.brand-mark{border-radius:8px}.avatar{border-radius:10px}.avatar.small{border-radius:10px}
+.profile-mini,.help-card,.stat-card,.panel,.field-card,.auth-card{border-radius:12px}
+.primary-btn,.secondary-btn,.tab,.answer-option{border-radius:8px}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-1px)}
+.trophy,.cap{animation:none!important;transform:none!important;filter:none}.hero-art .trophy{font-size:86px}.hero-art .cap{font-size:38px}.hero-art .book{font-size:34px}
+.auth-close{width:32px;height:32px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-size:21px;line-height:1}
+.auth-card{width:min(460px,100%);padding:30px}.auth-card h2{font-size:22px}.auth-card form{gap:12px}.auth-card input,.auth-card select{border-radius:8px;min-height:42px}
+body.rtl .sidebar{border-left:1px solid var(--line)}body.rtl .main-area{margin-left:0;margin-right:248px}body.rtl .nav-link.active:before{left:auto;right:0}body.rtl .header-action{direction:rtl}body.rtl .primary-btn span{margin-right:12px;margin-left:0}
+@media(max-width:720px){.top-actions{gap:6px}.header-action{height:34px;padding:0 9px;font-size:10px}.header-action svg{width:14px;height:14px}.language-action{min-width:68px}.top-actions .avatar{display:none}body.rtl .sidebar{transform:translateX(100%)}body.rtl .sidebar.open{transform:translateX(0)}}
