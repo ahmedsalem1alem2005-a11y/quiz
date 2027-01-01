@@ -43,5 +43,7 @@ let applying=false;
 const run=()=>{if(applying)return;applying=true;apply(localStorage.getItem(langKey)==='ar'?'ar':'en');applying=false};
 document.getElementById('languageToggle')?.addEventListener('click',()=>{localStorage.setItem(langKey,document.documentElement.lang==='ar'?'en':'ar');run()});
 run();
-new MutationObserver(()=>run()).observe(document.body,{subtree:true,childList:true,characterData:true});
+// Deliberately no DOM observer here: observing characterData would repeatedly
+// react to our own translations and freeze the page. Static text is translated
+// on load and when the language button is pressed.
 })();
