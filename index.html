@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">\n  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <section class="welcome-gate" id="welcomeGate" aria-label="Welcome to SkillQuest">
@@ -47,7 +48,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
         <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Overview</strong></div>
-        <div class="top-actions"><button class="header-action language-action" id="languageToggle" type="button">العربية</button><button class="header-action" id="authSignIn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Sign in</span></button><button class="header-action header-action-primary" id="authSignUp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Sign up</span></button><span id="authUser" class="muted"></span><span class="streak">🔥 <b id="streakCount">0</b> day streak</span><button class="icon-button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar small">SL</div></div>
+        <div class="top-actions"><button class="header-action language-action" id="languageToggle" type="button">العربية</button><button class="header-action" id="authSignIn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Sign in</span></button><button class="header-action header-action-primary" id="authSignUp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Sign up</span></button><button class="header-action" id="authSignOut" type="button" hidden>Sign out</button><span id="authUser" class="muted"></span><span class="streak">🔥 <b id="streakCount">0</b> day streak</span><button class="icon-button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar small">SL</div></div>
       </header>
 
       <section class="page active" id="page-home">
@@ -129,9 +130,14 @@
 <footer class="footer">© 2026 SkillQuest <span>Learn something. Achieve something.</span></footer>
     </main>
   </div>
-  <section class="auth-modal" id="authModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button type="button" id="authClose" class="auth-close" aria-label="Close">×</button><h2 id="authTitle">Welcome to SkillQuest</h2><p class="muted">Sign in or create an account to keep your learning progress.</p><form id="authForm"><label for="authMode">Choose an action</label><select id="authMode"><option value="signin">Sign in</option><option value="signup">Sign up</option></select><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required><button class="primary-btn" type="submit">Continue</button></form><p id="authStatus" class="muted" role="status">Authentication setup is required before accounts can be used.</p></div></section>\n  <div class="toast" id="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js"></script>\n  <script src="quiz-bank.js"></script>
+  <section class="auth-modal" id="authModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-card"><button type="button" id="authClose" class="auth-close" aria-label="Close">×</button><h2 id="authTitle">Welcome to SkillQuest</h2><p class="muted">Sign in or create an account to keep your learning progress.</p><form id="authForm"><label for="authMode">Choose an action</label><select id="authMode"><option value="signin">Sign in</option><option value="signup">Sign up</option></select><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required><button class="primary-btn" type="submit">Continue</button></form><p id="authStatus" class="muted" role="status">Authentication setup is required before accounts can be used.</p></div></section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="quiz-bank.js"></script>
   <script src="app.js"></script>
-  <script src="theme.js"></script>\n  <script src="i18n.js"></script>\n  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>
