@@ -27,3 +27,76 @@ body{background-image:radial-gradient(ellipse at 75% -5%,color-mix(in srgb,var(-
 
 /* Rebuilt theme coverage */
 body.light{background-color:var(--bg)} .welcome-row{background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--purple) 20%,transparent),transparent 48%),var(--panel)}.daily-quest,.achievement-card.unlocked{background:linear-gradient(110deg,var(--panel2),var(--panel));border-color:var(--line)}.daily-quest-icon{background:color-mix(in srgb,var(--purple) 20%,var(--panel));color:var(--accent-text)}.nav-link.active:before{background:var(--accent-text)}.level-badge,.tag,.earned-xp{background:color-mix(in srgb,var(--purple) 18%,var(--panel));color:var(--accent-text)}.field-bottom b,.rank{color:var(--accent-text)}.answer-option:disabled{cursor:default}.field-card:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+
+/* V3 account and language controls */
+.auth-modal[hidden]{display:none!important}.auth-modal{position:fixed;inset:0;z-index:1000;background:#050510bb;display:grid;place-items:center;padding:20px}.auth-card{position:relative;width:min(440px,100%);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}.auth-card form{display:grid;gap:10px;margin-top:18px}.auth-card label{font-size:12px;font-weight:700}.auth-card input,.auth-card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)}.auth-close{position:absolute;right:14px;top:10px;border:0;background:transparent;color:var(--text);font-size:26px}.auth-card [data-kind="error"]{color:#ef7777}.auth-card [data-kind="success"]{color:#36c994}
+#languageToggle,#authButton{white-space:nowrap;padding:9px 12px;font-size:11px}
+body.rtl{direction:rtl}body.rtl .sidebar{inset:0 0 0 auto;border-right:0;border-left:1px solid var(--line)}body.rtl .main-area{margin-left:0;margin-right:248px}body.rtl .nav-link{text-align:right}body.rtl .topbar,body.rtl .top-actions,body.rtl .breadcrumb{direction:rtl}body.rtl .primary-btn span{margin-left:0;margin-right:14px}body.rtl .theme-fields label{direction:rtl}body.rtl .profile-mini,body.rtl .stat-card,body.rtl .daily-quest{direction:rtl}@media(max-width:720px){body.rtl .main-area{margin-right:0}body.rtl .sidebar{transform:translateX(100%)}body.rtl .sidebar.open{transform:translateX(0)}}
+
+
+/* SkillQuest V3 — crisp professional controls and icons */
+.header-action{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:11px;font-weight:700;letter-spacing:.1px;white-space:nowrap;box-shadow:0 2px 7px #0000000a;transition:background .18s,border-color .18s,transform .18s}
+.header-action:hover{border-color:var(--purple);background:var(--panel2);transform:translateY(-1px)}
+.header-action-primary{background:var(--purple2);border-color:var(--purple2);color:#fff}.header-action-primary:hover{background:var(--purple);color:#fff}
+.header-action svg,.icon-button svg,.nav-icon svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.language-action{min-width:84px;background:transparent;border-color:var(--line);font-weight:700}
+.icon-button{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;width:38px;height:38px}
+.nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:none}.nav-icon svg{width:18px;height:18px}
+.nav-link{border-radius:8px;min-height:42px}.nav-link.active:before{border-radius:0}
+.brand-mark{border-radius:8px}.avatar{border-radius:10px}.avatar.small{border-radius:10px}
+.profile-mini,.help-card,.stat-card,.panel,.field-card,.auth-card{border-radius:12px}
+.primary-btn,.secondary-btn,.tab,.answer-option{border-radius:8px}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-1px)}
+.trophy,.cap{animation:none!important;transform:none!important;filter:none}.hero-art .trophy{font-size:86px}.hero-art .cap{font-size:38px}.hero-art .book{font-size:34px}
+.auth-close{width:32px;height:32px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-size:21px;line-height:1}
+.auth-card{width:min(460px,100%);padding:30px}.auth-card h2{font-size:22px}.auth-card form{gap:12px}.auth-card input,.auth-card select{border-radius:8px;min-height:42px}
+body.rtl .sidebar{border-left:1px solid var(--line)}body.rtl .main-area{margin-left:0;margin-right:248px}body.rtl .nav-link.active:before{left:auto;right:0}body.rtl .header-action{direction:rtl}body.rtl .primary-btn span{margin-right:12px;margin-left:0}
+@media(max-width:720px){.top-actions{gap:6px}.header-action{height:34px;padding:0 9px;font-size:10px}.header-action svg{width:14px;height:14px}.language-action{min-width:68px}.top-actions .avatar{display:none}body.rtl .sidebar{transform:translateX(100%)}body.rtl .sidebar.open{transform:translateX(0)}}
+
+
+/* Refined, consistent controls and iconography */
+.top-actions{gap:10px}
+#languageToggle,#authButton{border-radius:9px!important;min-height:38px;padding:9px 14px;font-weight:650;letter-spacing:.05px}
+#languageToggle{min-width:82px}
+#authButton{min-width:132px;background:var(--purple2);border:1px solid var(--purple);color:#fff}
+#languageToggle:hover,#authButton:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.nav-link .nav-icon{width:20px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.nav-link .nav-icon i{line-height:1}
+.icon-button{display:grid;place-items:center;font-size:16px;border:1px solid var(--line);transition:.2s}
+.icon-button:hover{border-color:var(--purple);color:var(--purple)}
+.auth-close{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--panel2);font-size:21px;line-height:1}
+.auth-card{border-radius:16px}
+body.rtl .sidebar{left:auto;right:0}
+body.rtl .main-area{margin-left:0;margin-right:248px}
+body.rtl .nav-link{direction:rtl}
+body.rtl .top-actions{flex-direction:row}
+body.rtl .auth-close{right:auto;left:14px}
+@media(max-width:720px){
+ #languageToggle,#authButton{min-width:0;padding:8px 10px}
+ body.rtl .main-area{margin-right:0}
+ body.rtl .sidebar{transform:translateX(100%)}
+ body.rtl .sidebar.open{transform:translateX(0)}
+}
+
+
+/* Welcome / sign-in landing screen */
+.welcome-gate{min-height:100vh;padding:24px clamp(22px,6vw,90px);background:radial-gradient(ellipse at 76% 45%,#8148db25,transparent 42%),var(--bg);display:flex;flex-direction:column}
+.gate-top{display:flex;align-items:center;justify-content:space-between;max-width:1320px;width:100%;margin:0 auto}
+.gate-top .brand{padding:0}
+.gate-content{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:45px 0}
+.gate-copy{max-width:560px}
+.gate-copy h1{font-size:clamp(42px,6vw,70px);line-height:1.08;margin:14px 0 20px}
+.gate-copy>.muted{font-size:15px;max-width:470px}
+.gate-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gate-actions button{min-width:155px;min-height:46px;font-size:13px}
+.gate-guest{border:0;background:transparent;color:var(--muted);font-size:12px;margin-top:17px;padding:7px 0;text-decoration:underline;text-underline-offset:4px}
+.gate-art{height:370px;position:relative;display:grid;place-items:center;color:#fff}
+.gate-orbit{position:absolute;width:min(410px,90%);height:210px;border:1px solid #9c6be977;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 70px #8045d52b}
+.gate-trophy{font-size:clamp(105px,14vw,170px);color:#d8b45c;filter:drop-shadow(0 20px 24px #8d58dd55);z-index:1}
+.gate-cap{position:absolute;top:35px;right:12%;font-size:52px;color:#ad8aff}
+.gate-book{position:absolute;bottom:40px;left:12%;font-size:45px;color:#56b8ee}
+.gate-foot{text-align:center;color:var(--muted);font-size:11px;margin:0}
+body.rtl .gate-content{direction:rtl}
+body.rtl .gate-actions{flex-direction:row}
+body.gate-locked .app-shell{display:none}
+@media(max-width:760px){.gate-content{grid-template-columns:1fr;padding:60px 0 25px}.gate-art{height:220px;grid-row:1}.gate-copy h1{font-size:44px}.gate-copy>.muted{font-size:13px}.gate-art .gate-trophy{font-size:110px}.gate-orbit{height:150px}}
